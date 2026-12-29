@@ -1,0 +1,39 @@
+<section class="container py-5">
+  <div class="card mx-auto tarjeta-login">
+    <div class="card-body p-4">
+      <h1 class="h3 mb-4 text-center">Entrar</h1>
+
+      @if (sesionVencida) {
+        <div class="alert alert-warning">Tu sesión venció. Volvé a entrar.</div>
+      }
+      @if (error()) {
+        <div class="alert alert-danger">{{ error() }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input id="email" type="email" class="form-control" formControlName="email" autocomplete="username"
+                 [class.is-invalid]="form.controls.email.invalid && form.controls.email.touched" />
+          <div class="invalid-feedback">Ingresá un email válido.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label">Contraseña</label>
+          <input id="password" type="password" class="form-control" formControlName="password"
+                 autocomplete="current-password"
+                 [class.is-invalid]="form.controls.password.invalid && form.controls.password.touched" />
+          <div class="invalid-feedback">Ingresá tu contraseña.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="enviando()">
+          @if (enviando()) {
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Entrando…
+          } @else {
+            Entrar
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

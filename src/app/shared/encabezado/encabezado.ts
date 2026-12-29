@@ -1,11 +1,16 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+import { AuthService } from '../../core/auth.service';
 
 @Component({
   selector: 'app-encabezado',
+  imports: [RouterLink],
   templateUrl: './encabezado.html',
   styleUrl: './encabezado.css',
 })
 export class Encabezado {
+  protected readonly auth = inject(AuthService);
   protected readonly menuAbierto = signal(false);
 
   protected readonly secciones = [
@@ -28,5 +33,10 @@ export class Encabezado {
 
   protected cerrarMenu(): void {
     this.menuAbierto.set(false);
+  }
+
+  protected salir(): void {
+    this.cerrarMenu();
+    this.auth.cerrarSesion();
   }
 }
