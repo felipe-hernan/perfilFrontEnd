@@ -15,7 +15,8 @@ export class Experiencias {
     { defaultValue: [] },
   );
 
-  protected periodo(e: Experiencia): string {
-    return `${e.anioInicio} - ${e.anioFin ?? 'Actualidad'}`;
+    protected periodo(e: Experiencia): string {
+    if (e.anioFin === null) return `${e.anioInicio} - Actualidad`;
+    return e.anioInicio === e.anioFin ? `${e.anioInicio}` : `${e.anioInicio} - ${e.anioFin}`;
   }
 }
