@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand-lg sticky-top border-bottom encabezado">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#inicio" (click)="cerrarMenu()">Felipe Burgos</a>
+
+    <button class="navbar-toggler" type="button" (click)="alternarMenu()"
+            [attr.aria-expanded]="menuAbierto()" aria-controls="menu-principal" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="menu-principal" class="collapse navbar-collapse" [class.show]="menuAbierto()">
+      <ul class="navbar-nav me-auto">
+        @for (s of secciones; track s.id) {
+          <li class="nav-item">
+            <a class="nav-link" [href]="'#' + s.id" (click)="cerrarMenu()">{{ s.texto }}</a>
+          </li>
+        }
+      </ul>
+
+      <ul class="navbar-nav flex-row gap-2 align-items-center">
+        @for (r of redes; track r.nombre) {
+          <li class="nav-item">
+            <a class="nav-link" [href]="r.url" target="_blank" rel="noopener noreferrer"
+               [attr.aria-label]="r.nombre" [title]="r.nombre">
+              <img [src]="r.icono" alt="" class="icono-red" />
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>

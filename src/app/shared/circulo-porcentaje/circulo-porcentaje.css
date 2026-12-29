@@ -9,7 +9,7 @@
 }
 
 .fondo {
-  stroke: #e9ecef;
+  stroke: var(--bs-secondary-bg);
 }
 
 .avance {

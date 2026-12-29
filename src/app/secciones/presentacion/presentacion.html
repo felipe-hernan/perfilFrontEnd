@@ -1,25 +1,22 @@
-@if (perfil.isLoading()) {
-  <p class="text-center my-5">Cargando…</p>
-} @else if (perfil.error()) {
-  <div class="alert alert-danger container my-5">
-    No se pudo cargar el perfil. ¿Está corriendo el backend?
-  </div>
-} @else if (perfil.hasValue()) {
-  @let p = perfil.value();
-  <section class="container my-5">
-    <div class="d-flex align-items-center gap-4 flex-wrap">
-      @if (p.imagenUrl) {
-        <img [src]="p.imagenUrl" [alt]="'Foto de ' + p.nombre" class="foto rounded-circle" />
-      }
-      <div>
-        <h1 class="mb-1">{{ p.nombre }} {{ p.apellido }}</h1>
-        @if (p.profesion) { <p class="lead mb-1">{{ p.profesion }}</p> }
-        @if (p.titulo) { <p class="mb-1">{{ p.titulo }}</p> }
-        @if (p.ubicacion) { <p class="text-secondary mb-0">{{ p.ubicacion }}</p> }
-      </div>
-    </div>
-    @if (p.descripcion) {
-      <p class="mt-4">{{ p.descripcion }}</p>
+<section id="inicio" class="container text-center py-5">
+  @if (perfil.isLoading()) {
+    <p class="my-5">Cargando…</p>
+  } @else if (perfil.error()) {
+    <div class="alert alert-danger my-5">No se pudo cargar el perfil.</div>
+  } @else if (perfil.hasValue()) {
+    @let p = perfil.value();
+    @if (p.imagenUrl) {
+      <img [src]="p.imagenUrl" [alt]="'Foto de ' + p.nombre" class="foto rounded-circle shadow mb-4" />
     }
-  </section>
-}
+    <h1 class="display-5 fw-bold mb-2">{{ p.nombre }} {{ p.apellido }}</h1>
+    @if (p.profesion) {
+      <p class="lead mb-2">{{ p.profesion }}</p>
+    }
+    <p class="text-secondary mb-4">
+      {{ p.titulo }}@if (p.titulo && p.ubicacion) { · }{{ p.ubicacion }}
+    </p>
+    @if (p.descripcion) {
+      <p class="descripcion mx-auto">{{ p.descripcion }}</p>
+    }
+  }
+</section>

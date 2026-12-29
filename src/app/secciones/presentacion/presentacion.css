@@ -1,5 +1,9 @@
 .foto {
-  width: 140px;
-  height: 140px;
+  width: 180px;
+  height: 180px;
   object-fit: cover;
+}
+
+.descripcion {
+  max-width: 720px;
 }

@@ -1,1 +1,24 @@
 /* You can add global styles to this file, and also import other style files */
+/* Ajustes sobre el tema oscuro de Bootstrap: fondo negro como en 2022 */
+[data-bs-theme='dark'] {
+  --bs-body-bg: #000;
+  --bs-body-color: #f1f1f1;
+}
+
+.card {
+  --bs-card-bg: #111418;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+/* Desplazamiento suave al hacer clic en los links del menú */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Que el encabezado fijo no tape el título de la sección al saltar */
+section[id] {
+  scroll-margin-top: 80px;
+}
