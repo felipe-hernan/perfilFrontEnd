@@ -1,0 +1,10 @@
+<figure class="circulo m-0 text-center">
+  <svg viewBox="0 0 120 120" role="img" [attr.aria-label]="etiqueta() + ': ' + porcentaje() + '%'">
+    <circle cx="60" cy="60" [attr.r]="radio" class="fondo" />
+    <circle cx="60" cy="60" [attr.r]="radio" class="avance"
+            [attr.stroke-dasharray]="circunferencia"
+            [attr.stroke-dashoffset]="desplazamiento()" />
+    <text x="60" y="68" text-anchor="middle" class="valor">{{ porcentaje() }}%</text>
+  </svg>
+  <figcaption class="mt-2">{{ etiqueta() }}</figcaption>
+</figure>

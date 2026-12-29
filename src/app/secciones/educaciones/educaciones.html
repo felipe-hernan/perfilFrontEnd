@@ -1,0 +1,26 @@
+<section id="educacion" class="container my-5">
+  <h2 class="mb-4">Educación</h2>
+
+  @if (educaciones.isLoading()) {
+    <p>Cargando…</p>
+  } @else if (educaciones.error()) {
+    <div class="alert alert-danger">No se pudo cargar la educación.</div>
+  } @else {
+    <div class="row g-3">
+      @for (e of educaciones.value(); track e.id) {
+        <div class="col-md-6">
+          <article class="card h-100">
+            <div class="card-body">
+              <h3 class="h5 mb-1">{{ e.titulo }}</h3>
+              <p class="mb-1">{{ e.institucion }}</p>
+              <p class="text-secondary mb-2">{{ periodo(e) }}</p>
+              @if (e.descripcion) { <p class="mb-0">{{ e.descripcion }}</p> }
+            </div>
+          </article>
+        </div>
+      } @empty {
+        <p class="text-secondary">Todavía no hay estudios cargados.</p>
+      }
+    </div>
+  }
+</section>

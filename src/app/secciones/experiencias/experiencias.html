@@ -1,0 +1,28 @@
+<section id="experiencia" class="container my-5">
+  <h2 class="mb-4">Experiencia</h2>
+
+  @if (experiencias.isLoading()) {
+    <p>Cargando…</p>
+  } @else if (experiencias.error()) {
+    <div class="alert alert-danger">No se pudo cargar la experiencia.</div>
+  } @else {
+    <div class="d-flex flex-column gap-3">
+      @for (e of experiencias.value(); track e.id) {
+        <article class="card">
+          <div class="card-body d-flex gap-3 align-items-start">
+            @if (e.logoUrl) {
+              <img [src]="e.logoUrl" [alt]="'Logo de ' + e.cargo" class="logo rounded" />
+            }
+            <div>
+              <h3 class="h5 mb-1">{{ e.cargo }}</h3>
+              <p class="text-secondary mb-2">{{ periodo(e) }}</p>
+              @if (e.descripcion) { <p class="mb-0">{{ e.descripcion }}</p> }
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <p class="text-secondary">Todavía no hay experiencia cargada.</p>
+      }
+    </div>
+  }
+</section>

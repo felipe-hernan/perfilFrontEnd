@@ -1,0 +1,17 @@
+<section id="habilidades" class="container my-5">
+  <h2 class="mb-4">Habilidades</h2>
+
+  @if (habilidades.isLoading()) {
+    <p>Cargando…</p>
+  } @else if (habilidades.error()) {
+    <div class="alert alert-danger">No se pudieron cargar las habilidades.</div>
+  } @else {
+    <div class="d-flex flex-wrap gap-4 justify-content-center">
+      @for (h of habilidades.value(); track h.id) {
+        <app-circulo-porcentaje [porcentaje]="h.porcentaje" [etiqueta]="h.nombre" />
+      } @empty {
+        <p class="text-secondary">Todavía no hay habilidades cargadas.</p>
+      }
+    </div>
+  }
+</section>

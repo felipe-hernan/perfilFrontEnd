@@ -1,0 +1,27 @@
+.circulo {
+  width: 120px;
+}
+
+.fondo,
+.avance {
+  fill: none;
+  stroke-width: 10;
+}
+
+.fondo {
+  stroke: #e9ecef;
+}
+
+.avance {
+  stroke: var(--bs-primary);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 60px 60px;
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.valor {
+  font-size: 24px;
+  font-weight: 700;
+  fill: currentColor;
+}
